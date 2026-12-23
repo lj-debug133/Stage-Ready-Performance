@@ -1,14 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9JVLDSDZ5J"></script>
+  <!-- Google Analytics 4, loaded only after cookie consent -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-9JVLDSDZ5J');
+    window.srpLoadAnalytics = function () {
+      if (window.srpAnalyticsLoaded) return;
+      window.srpAnalyticsLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-9JVLDSDZ5J';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-9JVLDSDZ5J');
+    };
+    try {
+      if (window.localStorage.getItem('srp-cookie-consent') === 'accepted') {
+        window.srpLoadAnalytics();
+      }
+    } catch (e) {}
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1076,11 +1087,11 @@
         </div>
 
         <div class="section">
-          <p class="eyebrow">Youth Curriculum</p>
+          <p class="eyebrow">Youth Curriculum · Coming Soon</p>
           <h2>SRP Youth Ballet Curriculum, Foundations</h2>
           <p class="lead">A syllabus tells you what steps to teach. SRP tells you what mastery looks like, when to move a dancer up, and how to explain it to parents, with science underneath and artistry intact.</p>
           <div class="pricing-grid">
-            <article class="pricing-card"><h3>Standard Package</h3><div class="price">$150</div><ul><li>Youth foundation levels for ages 3 to 11, including Ballet II for ages 9 to 11.</li><li>Level objectives, French vocabulary, and musical counts and progression.</li><li>Two sample lesson plans per level.</li><li>Mastery and move-up criteria for each level.</li><li>Parent language for what each level is for and when a dancer is ready to move up.</li><li>Teacher notes on alignment, safe range, and common corrections.</li><li>12-month single-studio license.</li></ul><p><a class="btn" href="#contact">Message SRP</a></p></article>
+            <article class="pricing-card"><h3>Standard Package</h3><div class="price">Coming Soon</div><ul><li>Youth foundation levels for ages 3 to 11, including Ballet II for ages 9 to 11.</li><li>Level objectives, French vocabulary, and musical counts and progression.</li><li>Two sample lesson plans per level.</li><li>Mastery and move-up criteria for each level.</li><li>Parent language for what each level is for and when a dancer is ready to move up.</li><li>Teacher notes on alignment, safe range, and common corrections.</li><li>12-month single-studio license.</li></ul><p>This package is in development and is not available for purchase yet.</p></article>
           </div>
           <p>Start with the youth foundations. When your dancers approach pre-pointe, the full studio curriculum is ready for them.</p>
         </div>
@@ -1471,7 +1482,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 Stage Ready Performance</span>
-        <span>Privacy Policy · Terms of Service · Contact</span>
+        <span><a href="/privacy.html">Privacy Policy</a> · <a href="#contact">Contact</a></span>
       </div>
     </footer>
   </div>
@@ -1558,6 +1569,34 @@
         }
       });
     });
+  </script>
+
+  <div id="srp-cookie-banner" role="region" aria-label="Cookie consent" hidden
+       style="position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:9999;max-width:640px;margin:0 auto;background:#601A28;color:#F4EFE7;border:2px solid #C5A05A;border-radius:10px;padding:1rem 1.25rem;font-family:'Montserrat',Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,0.45);">
+    <p style="margin:0 0 0.75rem;line-height:1.55;">This site uses Google Analytics cookies to see which pages people visit. Analytics stays off unless you accept. See the <a href="/privacy.html" style="color:#F4EFE7;font-weight:700;text-decoration:underline;">Privacy Policy</a>.</p>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button type="button" id="srp-cookie-accept" style="background:#F4EFE7;color:#601A28;border:2px solid #F4EFE7;border-radius:6px;padding:0.55rem 1.4rem;font-family:inherit;font-weight:700;cursor:pointer;">Accept</button>
+      <button type="button" id="srp-cookie-decline" style="background:transparent;color:#F4EFE7;border:2px solid #F4EFE7;border-radius:6px;padding:0.55rem 1.4rem;font-family:inherit;font-weight:700;cursor:pointer;">Decline</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var banner = document.getElementById('srp-cookie-banner');
+      var choice = null;
+      try { choice = window.localStorage.getItem('srp-cookie-consent'); } catch (e) {}
+      if (!choice) { banner.hidden = false; }
+      function save(value) {
+        try { window.localStorage.setItem('srp-cookie-consent', value); } catch (e) {}
+        banner.hidden = true;
+      }
+      document.getElementById('srp-cookie-accept').addEventListener('click', function () {
+        save('accepted');
+        if (window.srpLoadAnalytics) { window.srpLoadAnalytics(); }
+      });
+      document.getElementById('srp-cookie-decline').addEventListener('click', function () {
+        save('declined');
+      });
+    })();
   </script>
 </body>
 </html>
