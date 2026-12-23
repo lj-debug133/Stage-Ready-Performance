@@ -63,9 +63,12 @@
     }
     p, li { font-size: 1rem; }
     a { color: var(--maroon); font-weight: 600; }
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--maroon);
+    a:focus-visible, button:focus-visible,
+    input:focus-visible, select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #C5A05A;
       outline-offset: 2px;
+      box-shadow: 0 0 0 7px #241016;
     }
     .effective { font-style: italic; margin-top: 0; }
     footer {

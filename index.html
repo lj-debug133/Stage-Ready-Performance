@@ -149,11 +149,31 @@
     .mobile-panel a {
       transition: color 0.2s ease, border-color 0.2s ease;
     }
+    .nav-links a {
+      border-bottom: 2px solid transparent;
+      padding-bottom: 3px;
+    }
     .nav-links a:hover,
     .nav-links a.active,
     .mobile-panel a:hover,
     .mobile-panel a.active {
       color: var(--gold);
+    }
+    .nav-links a.active {
+      border-bottom-color: #C5A05A;
+    }
+    .mobile-panel a.active {
+      border-bottom-color: #C5A05A;
+      box-shadow: inset 0 -1px 0 #C5A05A;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #C5A05A;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 7px #241016;
     }
     .menu-toggle {
       display: none;
